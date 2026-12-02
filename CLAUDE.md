@@ -4,8 +4,10 @@ NavilIME for Mac(Manwoo Yi, GPLv3)의 포크. 원작자 크레딧과 GPLv3는 �
 
 ## 빌드·설치
 - 빌드해서 쓸 때는 항상 `Tools/build-ime.sh` (Release) 를 쓴다. 진단이 필요할 때만 `Tools/build-ime.sh Debug`.
-  - 로컬 인증서 확인/생성 → 빌드 → `~/Library/Input Methods` 설치 → 실행 확인 → 실패 시 직전 설치본으로 롤백.
+  - 로컬 인증서 확인/생성 → 빌드 → `/Library/Input Methods` 설치(관리자 인증 창) → 실행 확인 → 실패 시 직전 설치본으로 롤백.
   - 입력기가 죽으면 사용자가 한글을 못 친다. 설치 후 실행 확인 없이 끝내지 않는다.
+  - `~/Library/Input Methods`로 되돌리지 않는다. 거기 두면 다른 앱이 보안 입력을 놓지 않았을 때 한결만 비활성된다(스크립트 머리말).
+    설치마다 관리자 인증 창이 뜨므로 사용자가 맥 앞에 있어야 한다.
 - 한글 엔진(`HangyeolIME/Hangul/`)을 고쳤으면 `Tools/hangul-test.sh`로 출력이 기준과 같은지 확인한다.
 - Debug 빌드는 os_log에 입력 내용이 평문으로 남는다. 진단이 끝나면 Release로 되돌려 설치한다.
 

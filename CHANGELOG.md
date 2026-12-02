@@ -9,6 +9,19 @@
 
 ## [Unreleased]
 
+### 2026-12-02 - 다른 앱이 보안 입력을 놓지 않으면 한결만 비활성되던 문제
+
+- Chrome 암호 칸에서 다른 앱으로 오면 입력 메뉴에서 한결만 흐리게 비활성되고 ⌘Space도 먹지 않았다.
+  Apple 두벌식은 쓸 수 있었다. 실측: Chrome이 포커스를 잃은 뒤에도 보안 입력을 쥐고 있었고,
+  그동안 한결에는 키도 activateServer도 오지 않았다(Debug 로그).
+- 원인은 설치 위치. macOS는 입력 소스마다 `TSMInputSourcePropertyIsSecure`를 매겨 보안 입력 중에는 이 값이
+  참인 것만 허용하는데, 시스템 입력기와 번들 경로가 `/Library/Input Methods/`로 시작하는 입력기만 참이다
+  (HIToolbox `islGetInputSourceIsSecureCandidate`). `~/Library/Input Methods`에 있던 한결은 거짓이었다.
+- `Tools/build-ime.sh`가 `/Library/Input Methods`에 root 소유로 설치한다. 설치마다 관리자 인증 창이 뜬다.
+  옛 `~/Library/Input Methods/HangyeolIME.app`은 지우고 LaunchServices 등록도 푼다.
+- 옮긴 뒤 IsSecure가 0 → 1이 됐고, Chrome이 보안 입력을 쥔 채로 새로 띄운 TextEdit에서 한글이 쳐졌다.
+  옮기기 전부터 떠 있던 앱(Orca)은 옛 값을 들고 있어, 앱을 다시 띄워야 반영된다(입력 소스 변경 알림으로는 안 됨).
+
 ### 2026-11-11 - 다른 앱이 놓지 않은 보안 입력 때문에 영문으로 고정되던 문제
 
 - Orca에서 입력 소스를 아무리 바꿔도 영문만 나왔다. 실측: 그때 보안 입력을 쥔 프로세스가

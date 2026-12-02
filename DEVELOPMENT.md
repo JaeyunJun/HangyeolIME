@@ -6,7 +6,7 @@
 ## 빌드·설치
 
 ```
-Tools/build-ime.sh          # Release 빌드 → ~/Library/Input Methods 설치 → 실행 확인
+Tools/build-ime.sh          # Release 빌드 → /Library/Input Methods 설치(관리자 인증) → 실행 확인
 Tools/build-ime.sh Debug    # 진단용. os_log에 입력 내용이 남으니 끝나면 Release로 되돌릴 것
 Tools/hangul-test.sh        # 한글 엔진 회귀 테스트(HangyeolIME/Hangul/을 고쳤을 때)
 swift Tools/secure-test.swift   # secure input 상태에서 입력기가 비켜서는지 눈으로 확인
