@@ -75,10 +75,9 @@ final class PermissionWindow: NSObject, NSWindowDelegate {
         w.delegate = self
 
         let explanation = NSTextField(wrappingLabelWithString:
-            "Shift+ESC → ~,  ⌘ESC → `,  ⌘\\ → ₩ 세 조합을 위한 선택 기능입니다. "
-            + "68배열처럼 ` 키가 따로 없는 키보드를 쓰는 제작자의 취향으로 넣었습니다.\n\n"
+            "⌘\\ → ₩ 조합을 위한 선택 기능입니다. 제작자의 취향으로 넣었습니다.\n\n"
             + "조합을 가로채려면 모든 키 입력을 볼 수 있어야 해서 macOS가 ‘손쉬운 사용’ 권한을 요구합니다. "
-            + "한결은 이 세 조합 말고는 키를 건드리지 않고, 아무것도 기록하거나 내보내지 않습니다.\n\n"
+            + "한결은 이 조합 말고는 키를 건드리지 않고, 아무것도 기록하거나 내보내지 않습니다.\n\n"
             + "한글 입력은 이 권한 없이도 그대로 됩니다. 필요 없으면 허용하지 않아도 됩니다.")
         explanation.font = NSFont.systemFont(ofSize: 12)
         explanation.preferredMaxLayoutWidth = 420
