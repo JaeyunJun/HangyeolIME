@@ -18,7 +18,7 @@
 		CF6561F928D1AE240085AC8D /* Hangul.swift in Sources */ = {isa = PBXBuildFile; fileRef = CF6561F828D1AE240085AC8D /* Hangul.swift */; };
 		CF6561FD28D1AE590085AC8D /* Jamo.swift in Sources */ = {isa = PBXBuildFile; fileRef = CF6561FC28D1AE590085AC8D /* Jamo.swift */; };
 		CF714A5B28E6C273000CBDEE /* InputMenu.swift in Sources */ = {isa = PBXBuildFile; fileRef = CF714A5A28E6C273000CBDEE /* InputMenu.swift */; };
-		CFA10B01000000000000A002 /* SpecialKeyTap.swift in Sources */ = {isa = PBXBuildFile; fileRef = CFA10B00000000000000A001 /* SpecialKeyTap.swift */; };
+		CFA10B01000000000000A002 /* KeyWatcher.swift in Sources */ = {isa = PBXBuildFile; fileRef = CFA10B00000000000000A001 /* KeyWatcher.swift */; };
 		CFA10B05000000000000A006 /* PermissionWindow.swift in Sources */ = {isa = PBXBuildFile; fileRef = CFA10B04000000000000A005 /* PermissionWindow.swift */; };
 		CFA10B07000000000000A008 /* InputSource.swift in Sources */ = {isa = PBXBuildFile; fileRef = CFA10B06000000000000A007 /* InputSource.swift */; };
 		CFA10B0B000000000000A00C /* KeyMap.swift in Sources */ = {isa = PBXBuildFile; fileRef = CFA10B0A000000000000A00B /* KeyMap.swift */; };
@@ -43,7 +43,7 @@
 		CF6561F828D1AE240085AC8D /* Hangul.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = Hangul.swift; sourceTree = "<group>"; };
 		CF6561FC28D1AE590085AC8D /* Jamo.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = Jamo.swift; sourceTree = "<group>"; };
 		CF714A5A28E6C273000CBDEE /* InputMenu.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InputMenu.swift; sourceTree = "<group>"; };
-		CFA10B00000000000000A001 /* SpecialKeyTap.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpecialKeyTap.swift; sourceTree = "<group>"; };
+		CFA10B00000000000000A001 /* KeyWatcher.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeyWatcher.swift; sourceTree = "<group>"; };
 		CFA10B04000000000000A005 /* PermissionWindow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PermissionWindow.swift; sourceTree = "<group>"; };
 		CFA10B06000000000000A007 /* InputSource.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InputSource.swift; sourceTree = "<group>"; };
 		CFA10B0A000000000000A00B /* KeyMap.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeyMap.swift; sourceTree = "<group>"; };
@@ -90,7 +90,7 @@
 				CF39BCAE28C49BDA00CB35AE /* HangyeolInputController.swift */,
 				CF3237BC28D1AACE008941FE /* Log.swift */,
 				CF714A5A28E6C273000CBDEE /* InputMenu.swift */,
-				CFA10B00000000000000A001 /* SpecialKeyTap.swift */,
+				CFA10B00000000000000A001 /* KeyWatcher.swift */,
 				CFA10B04000000000000A005 /* PermissionWindow.swift */,
 				CFA10B06000000000000A007 /* InputSource.swift */,
 				CFA10B0A000000000000A00B /* KeyMap.swift */,
@@ -198,7 +198,7 @@
 				CF482862291A21DD0020EC2B /* ComposeBypass.swift in Sources */,
 				CF6561F928D1AE240085AC8D /* Hangul.swift in Sources */,
 				CF714A5B28E6C273000CBDEE /* InputMenu.swift in Sources */,
-				CFA10B01000000000000A002 /* SpecialKeyTap.swift in Sources */,
+				CFA10B01000000000000A002 /* KeyWatcher.swift in Sources */,
 				CFA10B05000000000000A006 /* PermissionWindow.swift in Sources */,
 				CFA10B07000000000000A008 /* InputSource.swift in Sources */,
 				CFA10B0B000000000000A00C /* KeyMap.swift in Sources */,

@@ -115,24 +115,6 @@ final class HangyeolInputController: IMKInputController {
         return false
     }
 
-    // SpecialKeyTap이 메인 스레드에서 부른다. 조합 중인 글자를 확정하고 그 뒤에 기호를 붙인다.
-    //
-    // marked text로 한 번 올렸다가 확정한다. xterm.js 계열 터미널(예: Orca)은 키가 눌린 채
-    // (Shift·⌘) 들어오는 일반 텍스트 입력은 버리고 조합 확정으로 들어오는 글자만 받는다.
-    // 일반 앱에서는 바로 넣는 것과 결과가 같다.
-    func insertSpecial(_ output: String) {
-        guard let client = client() else { return }
-        hangul.flush()
-        let commitUnits = hangul.takeCommit()
-        _ = hangul.takePreedit()
-        let text = String(utf16CodeUnits: commitUnits, count: commitUnits.count) + output
-
-        let noReplacement = NSRange(location: NSNotFound, length: NSNotFound)
-        let caret = NSRange(location: (text as NSString).length, length: 0)
-        client.setMarkedText(text, selectionRange: caret, replacementRange: noReplacement)
-        client.insertText(text, replacementRange: noReplacement)
-    }
-
     // 엔진 결과를 클라이언트에 반영한다. 확정분(+additional)은 insertText, 조합 중인 글자는
     // setMarkedText.
     private func updateDisplay(client: Any!, backspace: Bool = false, additional: String = "") {
@@ -181,7 +163,7 @@ final class HangyeolInputController: IMKInputController {
 
     // IMK가 키마다 부른다. 메뉴는 절대 바꾸지 않는다(InputMenu 참조).
     override func menu() -> NSMenu! {
-        SpecialKeyTap.shared.startIfTrusted()   // 권한이 방금 허용됐으면 탭을 켠다
+        KeyWatcher.shared.startIfTrusted()   // 권한이 방금 허용됐으면 탭을 켠다
         return InputMenu.menu
     }
 

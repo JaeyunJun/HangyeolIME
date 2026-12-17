@@ -3,11 +3,11 @@
 //  HangyeolIME
 //
 //  한결 상태 창(입력기 메뉴의 유일한 항목). 위에는 한글 조합을 일부러 멈춘 이유(터미널 암호)를,
-//  아래에는 특수키 조합(선택 기능)의 손쉬운 사용 권한을 보여준다.
+//  아래에는 끊긴 입력 세션 복구(선택 기능)에 필요한 입력 모니터링 권한을 보여준다.
 //  상태를 메뉴에 띄우지 않는 이유는 InputMenu 참조.
 //
-//  권한: 왜 필요한지 설명하고, 버튼 하나로 macOS 권한 요청을 띄운다. 시스템 설정 목록의 표시가 아니라 프로세스가 실제로 받은 권한(AXIsProcessTrusted)과
-//  탭이 실제로 도는지를 보여준다(서명이 바뀌면 둘이 어긋난다).
+//  권한: 왜 필요한지 설명하고, 버튼 하나로 macOS 권한 요청을 띄운다. 시스템 설정 목록의 표시가
+//  아니라 프로세스가 실제로 받은 권한(KeyWatcher.isTrusted)과 탭이 실제로 도는지를 보여준다(서명이 바뀌면 둘이 어긋난다).
 //
 //  떠 있는 동안 1초마다 다시 조회하고, 권한이 잡히는 순간 탭을 켠 뒤 잠시 후 스스로 닫힌다.
 //  macOS 권한 요청 창이 이 창에 가리지 않도록 일반 창 레벨을 쓰고, 설정 창을 따로 열지 않는다
@@ -49,7 +49,7 @@ final class PermissionWindow: NSObject, NSWindowDelegate {
         // 이미 떠 있는 창을 다시 부르면 accessory를 원래 값으로 잘못 기억하므로 처음에만 저장한다.
         if window?.isVisible != true {
             previousPolicy = NSApp.activationPolicy()
-            waitingForGrant = !SpecialKeyTap.shared.isTrusted
+            waitingForGrant = !KeyWatcher.shared.isTrusted
             requested = false
             closeScheduled = false
         }
@@ -75,17 +75,18 @@ final class PermissionWindow: NSObject, NSWindowDelegate {
         w.delegate = self
 
         let explanation = NSTextField(wrappingLabelWithString:
-            "Shift+ESC → ~,  ⌘ESC → `,  ⌘\\ → ₩ 세 조합을 위한 선택 기능입니다. "
-            + "68배열처럼 ` 키가 따로 없는 키보드를 쓰는 제작자의 취향으로 넣었습니다.\n\n"
-            + "조합을 가로채려면 모든 키 입력을 볼 수 있어야 해서 macOS가 ‘손쉬운 사용’ 권한을 요구합니다. "
-            + "한결은 이 세 조합 말고는 키를 건드리지 않고, 아무것도 기록하거나 내보내지 않습니다.\n\n"
-            + "한글 입력은 이 권한 없이도 그대로 됩니다. 필요 없으면 허용하지 않아도 됩니다.")
+            "메뉴 막대는 한결인데 키가 입력기를 거치지 않고 영문으로 나오는 ‘끊긴 입력 세션’을 "
+            + "알아채고 다시 붙이는 선택 기능입니다. 끊기면 입력기에 키가 오지 않으므로, 입력기 밖에서 "
+            + "키 입력을 볼 수 있어야 해서 macOS가 ‘입력 모니터링’ 권한을 요구합니다.\n\n"
+            + "한결은 키를 보기만 하고 바꾸거나 막지 않으며, 아무것도 기록하거나 내보내지 않습니다.\n\n"
+            + "한글 입력은 이 권한 없이도 그대로 됩니다. 허용하지 않으면 끊겼을 때 입력 소스를 "
+            + "한 번 바꿔 되돌리면 됩니다.")
         explanation.font = NSFont.systemFont(ofSize: 12)
         explanation.preferredMaxLayoutWidth = 420
 
         inputLabel.font = NSFont.boldSystemFont(ofSize: 14)
         inputLabel.preferredMaxLayoutWidth = 420
-        let keysTitle = NSTextField(labelWithString: "특수키 조합 (선택)")
+        let keysTitle = NSTextField(labelWithString: "끊긴 입력 세션 복구 (선택)")
         keysTitle.font = NSFont.boldSystemFont(ofSize: 13)
         let divider = NSBox()
         divider.boxType = .separator
@@ -124,7 +125,7 @@ final class PermissionWindow: NSObject, NSWindowDelegate {
     private func refresh() {
         inputLabel.stringValue = pauseReason() ?? "한글 입력: 정상"
 
-        let tap = SpecialKeyTap.shared
+        let tap = KeyWatcher.shared
         if tap.isTrusted {
             tap.startIfTrusted()
         }
@@ -132,7 +133,7 @@ final class PermissionWindow: NSObject, NSWindowDelegate {
         if !tap.isTrusted {
             statusLabel.stringValue = "꺼짐 — 권한 없음"
             if requested {
-                detailLabel.stringValue = "macOS 창에서 ‘시스템 설정 열기’를 눌러 목록의 한결(HangyeolIME)을 켜세요. "
+                detailLabel.stringValue = "macOS 창에서 ‘시스템 설정 열기’를 눌러 입력 모니터링 목록의 한결(HangyeolIME)을 켜세요. "
                     + "켜면 이 창이 알아서 확인하고 닫힙니다.\n"
                     + "창이 뜨지 않거나, 목록에 이미 켜져 있는데도 그대로면(재빌드로 서명이 바뀐 경우) "
                     + "목록에서 한결을 −로 지운 뒤 다시 켜세요."
@@ -143,12 +144,12 @@ final class PermissionWindow: NSObject, NSWindowDelegate {
             settingsButton.isHidden = !requested
         } else if !tap.isActive {
             // 권한 직후에는 탭 스레드가 뜨는 동안 잠깐 이 상태일 수 있다. 다음 조회에서 갱신된다.
-            statusLabel.stringValue = "⚠️ 권한 있음 — 특수키 탭을 켜는 중"
+            statusLabel.stringValue = "⚠️ 권한 있음 — 키 감시를 켜는 중"
             detailLabel.stringValue = "잠시 뒤에도 그대로면 입력기를 한 번 전환하거나 다시 로그인하세요."
             requestButton.isHidden = true
             settingsButton.isHidden = true
         } else {
-            statusLabel.stringValue = "✅ 켜짐 — 특수키 조합 동작 중"
+            statusLabel.stringValue = "✅ 켜짐 — 끊긴 세션 복구 동작 중"
             requestButton.isHidden = true
             settingsButton.isHidden = true
             if waitingForGrant {
@@ -161,7 +162,7 @@ final class PermissionWindow: NSObject, NSWindowDelegate {
             }
             detailLabel.stringValue = closeScheduled
                 ? "권한이 확인됐습니다. \(Int(Self.autoCloseDelay))초 뒤 이 창이 자동으로 닫힙니다."
-                : "한글·영문 어느 입력 소스에서든 동작합니다."
+                : "키를 보기만 하고 바꾸지 않습니다."
         }
     }
 
@@ -176,13 +177,13 @@ final class PermissionWindow: NSObject, NSWindowDelegate {
     // macOS 권한 요청 창을 띄운다. 이 창은 일반 레벨이라 요청 창이 위에 뜬다.
     @objc private func requestPermission() {
         requested = true
-        SpecialKeyTap.shared.requestPermissionPrompt()
+        KeyWatcher.shared.requestPermissionPrompt()
         refresh()
     }
 
     // 요청 창이 뜨지 않을 때(이미 목록에 있는 경우 등)를 위한 직접 경로.
     @objc private func openSettings() {
-        if let url = URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_Accessibility") {
+        if let url = URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_ListenEvent") {
             NSWorkspace.shared.open(url)
         }
     }

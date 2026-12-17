@@ -18,9 +18,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         server = IMKServer(name: Bundle.main.infoDictionary?["InputMethodConnectionName"] as? String,
                            bundleIdentifier: Bundle.main.bundleIdentifier)
 
-        // 손쉬운 사용 권한이 이미 있으면 전역 특수키 탭을 켠다.
-        // 권한이 없으면 입력기 메뉴의 권한 상태 창에서 허용한다.
-        SpecialKeyTap.shared.startIfTrusted()
+        // 권한이 이미 있으면 끊긴 세션을 알아채는 전역 키 감시를 켠다.
+        // 권한이 없으면 입력기 메뉴의 "한결 상태" 창에서 허용한다.
+        KeyWatcher.shared.startIfTrusted()
 
         // 터미널 암호 프롬프트(sudo/ssh/git 등) 감시 시작.
         // 권한이 필요 없고, tty의 termios만 읽는다.

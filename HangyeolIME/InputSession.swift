@@ -4,8 +4,8 @@
 //
 //  입력 세션 상태: 지금 입력을 받고 있는 컨트롤러와, 끊긴 세션 복구.
 //
-//  [현재 컨트롤러] SpecialKeyTap(탭 스레드)이 "한글 입력기가 켜져 있나"를 판단하고 특수키를
-//  넘기는 데 쓴다. 탭 스레드와 메인 스레드가 함께 만지므로 잠금으로 보호한다.
+//  [현재 컨트롤러] KeyWatcher(탭 스레드)가 "켜진 입력창이 있나"를 판단하는 데 쓴다.
+//  탭 스레드와 메인 스레드가 함께 만지므로 잠금으로 보호한다.
 //
 //  [끊긴 세션] 메뉴 막대는 HangyeolIME인데 키가 입력기를 거치지 않고 앱으로 바로 가서 영문이
 //  나오는 상태. 앱이 입력기를 켰다가 곧바로 끄고 다시 켜지 않으면 생긴다. 입력기는 키를 받지
@@ -20,7 +20,7 @@ final class InputSession {
     static let shared = InputSession()
 
     // 켜져 있는 컨트롤러들, 마지막이 가장 최근. 하나만 기억하면 순서가 엇갈릴 때 틀린다(실측: Orca가
-    // 켜진 직후 카카오톡이 켜졌다 꺼지자 "켜진 입력창 없음"이 되어 Orca에서 특수키와 복구가 오작동).
+    // 켜진 직후 카카오톡이 켜졌다 꺼지자 "켜진 입력창 없음"이 되어 Orca에서 복구가 오작동).
     private struct Entry { weak var controller: HangyeolInputController? }
     private let lock = NSLock()
     private var active: [Entry] = []

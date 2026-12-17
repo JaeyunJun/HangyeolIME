@@ -16,7 +16,7 @@ enum InputMenu {
     static let menu: NSMenu = {
         let menu = NSMenu()
         menu.autoenablesItems = false
-        let item = NSMenuItem(title: "한결 상태 · 특수키 조합…",
+        let item = NSMenuItem(title: "한결 상태…",
                               action: #selector(HangyeolInputController.showPermissionWindow(_:)),
                               keyEquivalent: "")
         menu.addItem(item)

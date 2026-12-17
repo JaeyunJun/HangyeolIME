@@ -24,9 +24,9 @@ Debug 로그: `log stream --predicate 'subsystem == "com.jaeyunjun.HangyeolIME"'
 | `KeyMap` | 가상 키코드 → 문자 |
 | `ComposeBypass` | 특정 키 패턴 뒤 조합 건너뛰기(```` ``` ````c, 0x) |
 | `InputSource` / `InputSession` | 입력 소스 조회 / 지금 입력 중인 세션, 끊긴 세션 복구 |
-| `SpecialKeyTap` | 특수키 조합 전역 탭(CGEventTap, 전용 스레드) |
+| `KeyWatcher` | 끊긴 세션을 알아채는 전역 키 감시(보기 전용 CGEventTap, 전용 스레드) |
 | `TTYPasswordWatcher` | 터미널 암호 프롬프트 감지(tty가 정규 모드 + 에코 끔) |
-| `InputMenu` / `PermissionWindow` | 고정된 입력기 메뉴(절대 바꾸지 않음) / 한결 상태 창(멈춘 이유, 특수키 권한) |
+| `InputMenu` / `PermissionWindow` | 고정된 입력기 메뉴(절대 바꾸지 않음) / 한결 상태 창(멈춘 이유, 입력 모니터링 권한) |
 | `Log` | Debug 전용 로그(Release에서는 컴파일 단계에서 사라짐) |
 
 ## 입력 모드 구조
@@ -42,7 +42,7 @@ Apple 입력기처럼 입력기(`com.jaeyunjun.inputmethod.HangyeolIME`) 아래 
 
 ## 서명: 로컬 인증서
 
-손쉬운 사용 권한은 코드 서명 신원에 묶입니다. ad-hoc 서명은 재빌드마다 신원이 바뀌어 권한이
+입력 모니터링·손쉬운 사용 권한은 코드 서명 신원에 묶입니다. ad-hoc 서명은 재빌드마다 신원이 바뀌어 권한이
 날아가므로, 로그인 키체인의 자체 서명 인증서 `HangyeolIME Local Signing`으로 서명합니다
 (`HangyeolIME/Signing.xcconfig`). 없으면 `Tools/setup-signing.sh`가 만듭니다(`build-ime.sh`가 자동 호출).
 
